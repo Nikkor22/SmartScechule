@@ -1,6 +1,22 @@
-.DS_Store
+# Environment
 .env
 .env.*
 !.env.example
-*.local
+
+# Build outputs
+dist/
+release/
+
+# Dependencies
+node_modules/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Backup files
 smart-schedule-*.json
+
+# Logs
+*.log
+npm-debug.log*

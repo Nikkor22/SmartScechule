@@ -1,0 +1,91 @@
+{
+  "name": "smart-schedule",
+  "version": "1.0.0",
+  "description": "Smart Schedule — персональный планировщик с AI-приоритизацией",
+  "homepage": "https://github.com/nikkor22/smartscechule",
+  "author": {
+    "name": "Nikita Korshunov",
+    "email": "korshunovnikita225@gmail.com"
+  },
+  "main": "dist/main.cjs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "esbuild electron/main.ts --bundle --platform=node --format=cjs --external:electron --outfile=dist/main.cjs && concurrently --names SERVER,ELECTRON --prefix-colors blue,green \"cross-env NODE_ENV=development tsx server.ts\" \"wait-on http://localhost:3000 && cross-env NODE_ENV=development electron .\"",
+    "build:renderer": "vite build --outDir dist/renderer",
+    "build:server": "esbuild server.ts --bundle --platform=node --format=cjs --external:vite --outfile=dist/server.cjs",
+    "build:main": "esbuild electron/main.ts --bundle --platform=node --format=cjs --external:electron --outfile=dist/main.cjs",
+    "build:preload": "esbuild electron/preload.ts --bundle --platform=node --format=cjs --external:electron --outfile=dist/preload.cjs",
+    "build": "npm run build:renderer && npm run build:server && npm run build:main && npm run build:preload",
+    "dist": "npm run build && electron-builder",
+    "dist:win": "npm run build && electron-builder --win",
+    "dist:mac": "npm run build && electron-builder --mac",
+    "dist:linux": "npm run build && electron-builder --linux"
+  },
+  "build": {
+    "appId": "com.nikkor22.smartschedule",
+    "productName": "Smart Schedule",
+    "copyright": "Copyright © 2025",
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "files": [
+      "dist/**/*",
+      "!dist/**/*.map"
+    ],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "mac": {
+      "target": ["dmg"],
+      "icon": "assets/icon.icns"
+    },
+    "linux": {
+      "target": ["AppImage"],
+      "icon": "assets/",
+      "category": "Utility",
+      "desktop": {
+        "Name": "Smart Schedule",
+        "Comment": "Персональный планировщик с AI",
+        "Categories": "Utility;Office;"
+      }
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Smart Schedule"
+    }
+  },
+  "dependencies": {
+    "@google/genai": "^2.4.0",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.14",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "@vitejs/plugin-react": "^5.0.4",
+    "concurrently": "^9.0.0",
+    "cross-env": "^7.0.3",
+    "esbuild": "^0.25.0",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "tailwindcss": "^4.1.14",
+    "tsx": "^4.21.0",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.3",
+    "wait-on": "^8.0.0"
+  }
+}

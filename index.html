@@ -3,100 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#101014" />
     <title>Smart Schedule</title>
-    <link rel="stylesheet" href="styles.css" />
+    <meta name="description" content="Персональный планировщик с AI-приоритизацией" />
   </head>
   <body>
-    <div class="app-shell">
-      <aside class="sidebar" aria-label="Основная навигация">
-        <div class="brand">
-          <div class="brand-mark" aria-hidden="true">S</div>
-          <div>
-            <div class="brand-title">Smart Schedule</div>
-            <div class="brand-subtitle">локальный тайм-менеджмент</div>
-          </div>
-        </div>
-
-        <nav class="nav-stack">
-          <button class="nav-item is-active" data-view="today" type="button">
-            <span class="nav-icon">◷</span>
-            <span>Сегодня</span>
-          </button>
-          <button class="nav-item" data-view="week" type="button">
-            <span class="nav-icon">▦</span>
-            <span>Неделя</span>
-          </button>
-          <button class="nav-item" data-view="month" type="button">
-            <span class="nav-icon">□</span>
-            <span>Месяц</span>
-          </button>
-          <button class="nav-item" data-view="goals" type="button">
-            <span class="nav-icon">◎</span>
-            <span>Цели</span>
-          </button>
-          <button class="nav-item" data-view="pomodoro" type="button">
-            <span class="nav-icon">◉</span>
-            <span>Помодоро</span>
-          </button>
-          <button class="nav-item" data-view="recurring" type="button">
-            <span class="nav-icon">↻</span>
-            <span>Регулярные</span>
-          </button>
-          <button class="nav-item" data-view="settings" type="button">
-            <span class="nav-icon">⚙</span>
-            <span>Настройки</span>
-          </button>
-        </nav>
-
-        <div class="sidebar-card">
-          <div class="small-label">Фокус дня</div>
-          <div class="focus-title" id="sidebarFocus">Нет выбранной задачи</div>
-          <div class="mini-progress">
-            <span id="sidebarDoneText">0% готово</span>
-            <div class="mini-progress-track">
-              <div class="mini-progress-fill" id="sidebarDoneBar"></div>
-            </div>
-          </div>
-        </div>
-      </aside>
-
-      <main class="main-panel">
-        <header class="topbar">
-          <div>
-            <h1 id="viewTitle">Сегодня</h1>
-            <p id="viewCaption">Дневной канбан, ближайшие цели и быстрый помодоро.</p>
-          </div>
-          <div class="topbar-actions">
-            <label class="search-box">
-              <span>⌕</span>
-              <input id="searchInput" type="search" placeholder="Найти дело, KPI или стратегию" autocomplete="off" />
-            </label>
-            <button class="button button-primary" data-action="add-task" type="button">
-              <span>＋</span>
-              <span>Дело</span>
-            </button>
-          </div>
-        </header>
-
-        <section class="workspace" id="viewContainer" aria-live="polite"></section>
-      </main>
-    </div>
-
-    <footer class="success-dock" id="successDock">
-      <div>
-        <strong id="successPercent">0%</strong>
-        <span>общий успех</span>
-      </div>
-      <div class="success-track">
-        <div class="success-fill" id="successFill"></div>
-      </div>
-      <div class="dock-meta" id="successMeta">0 готово · 0 на стопе</div>
-    </footer>
-
-    <div class="modal-root" id="modalRoot"></div>
-    <div class="toast-root" id="toastRoot"></div>
-
-    <script src="app.js"></script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

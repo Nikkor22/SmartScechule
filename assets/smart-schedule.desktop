@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Smart Schedule
+Comment=Персональный планировщик с AI-приоритизацией
+Exec=/opt/Smart Schedule/smart-schedule
+Icon=/opt/Smart Schedule/resources/app/assets/icon.png
+Terminal=false
+Type=Application
+Categories=Utility;Office;
+StartupNotify=true
+StartupWMClass=Smart Schedule
